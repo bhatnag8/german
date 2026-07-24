@@ -1,0 +1,20 @@
+audio.wortwerk.deployim.com {
+	tls /etc/caddy/certs/german-audio.crt /etc/caddy/certs/german-audio.key
+	encode zstd gzip
+
+	handle /healthz {
+		reverse_proxy 127.0.0.1:3020
+	}
+
+	handle /readyz {
+		reverse_proxy 127.0.0.1:3020
+	}
+
+	handle /v1/audio {
+		reverse_proxy 127.0.0.1:3020
+	}
+
+	handle {
+		respond 404
+	}
+}
